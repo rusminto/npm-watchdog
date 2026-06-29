@@ -1,0 +1,12 @@
+[Unit]
+Description=Nginx Proxy Manager Port 81 Watchdog Loop
+After=npm.service
+
+[Service]
+Type=simple
+ExecStart=/root/npm-watchdog/npm-watchdog.sh
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
